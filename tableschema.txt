@@ -1,0 +1,65 @@
+CREATE TABLE `db_user` (
+  `id` decimal(12,0) DEFAULT NULL,
+  `username` varchar(50) DEFAULT NULL,
+  `passw` varchar(50) DEFAULT NULL,
+  `ndept` varchar(50) DEFAULT NULL,
+  `validity_date` date DEFAULT NULL,
+  `grpid` decimal(5,0) DEFAULT NULL,
+  `prodqtyid` decimal(5,0) DEFAULT '0',
+  `operator` decimal(2,0) DEFAULT NULL,
+  `eid` varchar(50) DEFAULT NULL,
+  `pwd_chnge_dt` date DEFAULT NULL,
+  `active_status` bit(1) DEFAULT NULL,
+  `deptid` decimal(5,0) DEFAULT NULL,
+  `subid` decimal(5,0) DEFAULT NULL,
+  `subdeptname` varchar(100) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+CREATE TABLE `db_customermaster` (
+  `customerId` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(50) NOT NULL,
+  `address` varchar(100) NOT NULL,
+  `phone` int(11) NOT NULL,
+  `email` varchar(50) DEFAULT NULL,
+  `companyPhone` int(11) DEFAULT NULL,
+  `gstNo` varchar(50) DEFAULT NULL,
+  `state` varchar(50) NOT NULL,
+  `contactPerson` varchar(50) NOT NULL,
+  PRIMARY KEY (`customerId`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `db_dialmaster` (
+  `dialId` int(11) NOT NULL AUTO_INCREMENT,
+  `dialName` varchar(50) NOT NULL,
+  `description` varchar(100) NOT NULL,
+  PRIMARY KEY (`dialId`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `db_adaptermaster` (
+  `adapterId` int(11) NOT NULL AUTO_INCREMENT,
+  `adapterName` varchar(50) NOT NULL,
+  `description` varchar(100) NOT NULL,
+  PRIMARY KEY (`adapterId`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `db_salestransaction` (
+  `salesId` INT(11) AUTO_INCREMENT NOT NULL,	
+  `customerId` INT(11) NOT NULL,
+  `address` VARCHAR(100) NOT NULL,
+  `date` DATE NOT NULL,
+  `dialId` INT(11) NOT NULL,
+  `adapterId` INT(11) DEFAULT NULL,
+  `invoiceNo` VARCHAR(50) DEFAULT NULL,
+  `invoiceDate` DATE NOT NULL,
+  PRIMARY KEY (`salesId`),
+  FOREIGN KEY(`customerId`) REFERENCES db_customermaster(`customerId`),
+  FOREIGN KEY(`dialId`) REFERENCES db_dialmaster(`dialId`)
+) ENGINE=INNODB;
+
+CREATE TABLE `db_calibrationsettings` (
+  `dialId` VARCHAR(10) NOT NULL,
+  `20%` DECIMAL(10,1) NOT NULL,
+  `40%` DECIMAL(10,1) NOT NULL,
+  `60%` DECIMAL(10,1) NOT NULL,
+  `80%` DECIMAL(10,1) NOT NULL
+) ENGINE=INNODB;
